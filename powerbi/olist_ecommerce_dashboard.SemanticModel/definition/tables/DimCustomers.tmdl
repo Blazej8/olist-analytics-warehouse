@@ -1,0 +1,57 @@
+table DimCustomers
+	lineageTag: 4065bc24-708b-4b2a-b0ec-9eb8bf168ca8
+
+	column customer_id
+		dataType: string
+		lineageTag: e13b568d-6ef5-49b5-a5df-209fcfb72956
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_unique_id
+		dataType: string
+		lineageTag: bbd07f08-0690-493d-bf7e-d24fb084e54f
+		summarizeBy: none
+		sourceColumn: customer_unique_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_zip_code_prefix
+		dataType: int64
+		formatString: 0
+		lineageTag: f4f4fe77-80e7-4302-b05e-6a7efb8b6042
+		summarizeBy: none
+		sourceColumn: customer_zip_code_prefix
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_city
+		dataType: string
+		lineageTag: 751c8314-7a94-47db-8ce5-7e6561e5e059
+		summarizeBy: none
+		sourceColumn: customer_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_state
+		dataType: string
+		lineageTag: afdc17a4-18c0-4b3a-8f53-15f087122d85
+		summarizeBy: none
+		sourceColumn: customer_state
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimCustomers = m
+		mode: import
+		source =
+				let
+				    Źródło = PostgreSQL.Database("localhost:5432", "ecommerce"),
+				    analytics_dim_customers = Źródło{[Schema="analytics",Item="dim_customers"]}[Data]
+				in
+				    analytics_dim_customers
+
+	annotation PBI_NavigationStepName = Nawigacja
+
+	annotation PBI_ResultType = Table
+

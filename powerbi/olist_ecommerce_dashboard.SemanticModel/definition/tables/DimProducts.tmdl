@@ -1,0 +1,72 @@
+table DimProducts
+	lineageTag: 75637db2-ad07-44b2-8913-8d3afb7fbe83
+
+	column product_id
+		dataType: string
+		lineageTag: 6bdb0867-1b92-4385-9323-09b672b58728
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_en
+		dataType: string
+		lineageTag: f7af1440-134d-47d8-b944-82ca478a0b9c
+		summarizeBy: none
+		sourceColumn: category_en
+
+		annotation SummarizationSetBy = Automatic
+
+	column weight_g
+		dataType: double
+		lineageTag: 114509bf-c301-4f30-afd9-985c28ad99ea
+		summarizeBy: none
+		sourceColumn: weight_g
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column length_cm
+		dataType: double
+		lineageTag: 1637a807-13ac-4d79-ac97-4d4ec6fe7e26
+		summarizeBy: none
+		sourceColumn: length_cm
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column height_cm
+		dataType: double
+		lineageTag: cc50dc1c-0921-4cb5-bf64-a75c604176e2
+		summarizeBy: none
+		sourceColumn: height_cm
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column width_cm
+		dataType: double
+		lineageTag: 2a61b1d9-7e9c-4d04-8088-9ea72a819a66
+		summarizeBy: none
+		sourceColumn: width_cm
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition DimProducts = m
+		mode: import
+		source =
+				let
+				    Źródło = PostgreSQL.Database("localhost:5432", "ecommerce"),
+				    analytics_dim_products = Źródło{[Schema="analytics",Item="dim_products"]}[Data]
+				in
+				    analytics_dim_products
+
+	annotation PBI_NavigationStepName = Nawigacja
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,32 @@
+relationship e8663373-358b-45c6-86ce-839d9807439c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactSales.order_purchase_timestamp
+	toColumn: LocalDateTable_38ad6e38-c027-428b-bfca-a0441fb43ed2.Date
+
+relationship d18abcb2-0f49-4544-83c0-1e7595fc06da
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactSales.order_delivered_customer_date
+	toColumn: LocalDateTable_fef3f035-fa99-4f90-89d8-2f5cbceacd37.Date
+
+relationship 61b5dd73-5362-4965-8adb-f35d4855ab7c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactSales.order_estimated_delivery_date
+	toColumn: LocalDateTable_cff64695-354d-40ae-9e7c-41f47115e50d.Date
+
+relationship AutoDetected_a571538c-c3ab-421f-a80b-f62d86078eed
+	fromColumn: FactSales.customer_id
+	toColumn: DimCustomers.customer_id
+
+relationship AutoDetected_f8111e53-265f-41da-a22f-e3c75ce406ed
+	fromColumn: FactSales.product_id
+	toColumn: DimProducts.product_id
+
+relationship be40d44d-debd-4f30-9f24-930bdd3874af
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimDate.Date
+	toColumn: LocalDateTable_94a0b1ab-2634-45aa-b043-94695fbdb661.Date
+
+relationship 34d3e197-6de9-f804-e5c3-5251ae9889bb
+	fromColumn: FactSales.order_date
+	toColumn: DimDate.Date
+
