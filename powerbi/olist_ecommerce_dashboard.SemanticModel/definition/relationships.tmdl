@@ -21,11 +21,6 @@ relationship AutoDetected_f8111e53-265f-41da-a22f-e3c75ce406ed
 	fromColumn: FactSales.product_id
 	toColumn: DimProducts.product_id
 
-relationship be40d44d-debd-4f30-9f24-930bdd3874af
-	joinOnDateBehavior: datePartOnly
-	fromColumn: DimDate.Date
-	toColumn: LocalDateTable_94a0b1ab-2634-45aa-b043-94695fbdb661.Date
-
 relationship 34d3e197-6de9-f804-e5c3-5251ae9889bb
 	fromColumn: FactSales.order_date
 	toColumn: DimDate.Date

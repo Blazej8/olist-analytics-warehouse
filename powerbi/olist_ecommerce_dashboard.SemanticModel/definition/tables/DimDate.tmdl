@@ -1,20 +1,19 @@
 table DimDate
 	lineageTag: 12200fb8-897f-4e1d-8284-afe76197db86
+	dataCategory: Time
 
 	column Date
 		isHidden
-		formatString: General Date
+		isKey
+		formatString: Short Date
 		lineageTag: c163d26c-63b9-425f-a474-90e4d0e8c698
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Date]
 
-		variation Variation
-			isDefault
-			relationship: be40d44d-debd-4f30-9f24-930bdd3874af
-			defaultHierarchy: LocalDateTable_94a0b1ab-2634-45aa-b043-94695fbdb661.'Hierarchia dat'
-
 		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column Year
 		formatString: 0

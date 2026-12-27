@@ -2,20 +2,66 @@ table FactSales
 	lineageTag: 24250d50-2667-4a31-a0f7-840363def722
 
 	measure 'Total Revenue' = SUM(FactSales[total_item_value])
-		formatString: 0.00%;-0.00%;0.00%
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
 		lineageTag: 95a5a05e-2789-4529-95bd-23439837b760
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
 
 	measure 'Total Orders' = DISTINCTCOUNT(FactSales[order_id])
 		formatString: 0
 		lineageTag: dae79a15-b040-4490-9ba4-a7825b43ec8a
 
 	measure 'Avg Order Value' = DIVIDE([Total Revenue], [Total Orders], 0)
-		formatString: 0.00%;-0.00%;0.00%
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
 		lineageTag: 808f4e42-55e6-4da4-a943-639eb8ecfa1c
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
 
 	measure 'Late Delivery %' = DIVIDE(CALCULATE([Total Orders], FactSales[is_late_delivery] = TRUE()), [Total Orders], 0)
 		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: 72074a60-2324-4395-b987-09f9224d900a
+
+	measure 'Revenue PY' =
+			
+			CALCULATE(
+			    [Total Revenue],
+			    SAMEPERIODLASTYEAR(DimDate[Date])
+			)
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 77ed5fa0-4fec-4d3a-8002-6d5c5ee01791
+
+	measure 'Revenue YoY %' =
+			
+			DIVIDE(
+			    [Total Revenue] - [Revenue PY],
+			    [Revenue PY]
+			)
+		lineageTag: 3d134a95-f320-4495-a56e-284b0e898350
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Revenue YTD' =
+			
+			TOTALYTD(
+			    [Total Revenue],
+			    DimDate[Date]
+			)
+		lineageTag: f7e6a107-e69b-4024-b8a0-980f081b22ca
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Running Total Revenue' =
+			
+			CALCULATE(
+			    [Total Revenue],
+			    FILTER(
+			        ALLSELECTED(DimDate[Date]),
+			        DimDate[Date] <= MAX(DimDate[Date])
+			    )
+			)
+		lineageTag: 83d9daee-3337-451c-bffa-ad2e79185aaf
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column order_id
 		dataType: string

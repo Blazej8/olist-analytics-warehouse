@@ -104,21 +104,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "d0fb8acc0d2477cd2abc",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DimProducts"
-              }
-            },
-            "Property": "category_en"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "dcd838572640c80c2229",
+        "name": "84b5d4d3e7ba78b42b21",
         "field": {
           "Column": {
             "Expression": {
@@ -132,7 +118,21 @@
         "type": "Advanced"
       },
       {
-        "name": "c5aee9bbc40cee6de121",
+        "name": "2085e23d6073cd8ebb38",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimProducts"
+              }
+            },
+            "Property": "category_en"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "95b8d89d3e6ac305e8cc",
         "field": {
           "Measure": {
             "Expression": {
@@ -146,7 +146,7 @@
         "type": "Advanced"
       },
       {
-        "name": "897d07c16072b13c00cd",
+        "name": "12fb9a82e93424450248",
         "field": {
           "Measure": {
             "Expression": {
@@ -160,7 +160,7 @@
         "type": "Advanced"
       },
       {
-        "name": "df87a26a8d754c409816",
+        "name": "fe028f070c1e6c3b0778",
         "field": {
           "Measure": {
             "Expression": {

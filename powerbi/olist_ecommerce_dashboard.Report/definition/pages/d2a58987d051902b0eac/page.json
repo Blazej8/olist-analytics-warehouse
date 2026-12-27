@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
+  "name": "d2a58987d051902b0eac",
+  "displayName": "Time trends",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920
+}
